@@ -54,4 +54,5 @@ Instructions for every scheduled run. Status: **proposed, daily runs not switche
 - Headlines in Playfair Display 500, everything else in Hanken Grotesk 500 to 700. Dark text `#262420` on any accent.
 - 1080x1350. Handle bottom left, slide count bottom right. Nothing below 30px type.
 - Default carousel: cover, informational slide or slides, then a save-and-follow slide.
-- Start from `creative/asked-vs-got.html` and render with `creative/render-theme.js`. Generated images go inside the taped cards; all words stay as real text.
+- Start from `creative/asked-vs-got.html` and render with `creative/render-theme.js`. All words stay as real text.
+- Artwork is drawn in code (flat SVG illustrations, as in the coffee cups). Do not call OpenAI or any paid image service unless the owner turns it back on. If a post truly needs a photo, ask the owner to upload one.
