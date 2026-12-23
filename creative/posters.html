@@ -1,0 +1,50 @@
+<!DOCTYPE html><meta charset=utf-8><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@600;700&family=Cabin+Sketch:wght@700&family=Anton&family=Hanken+Grotesk:wght@600;700&display=block">
+<style>
+*{box-sizing:border-box;margin:0}body{width:1080px}
+section{width:1080px;height:1350px;position:relative;overflow:hidden;isolation:isolate;font:600 30px/1.3 "Hanken Grotesk"}
+section>*{position:absolute}.full{inset:0;width:100%;height:100%}
+.bar{left:64px;right:64px;display:flex;justify-content:space-between}
+/* sky */
+.sky{background:linear-gradient(#2f78c4,#6db0e6 60%,#b5dcf5);color:#fffaf0}
+.sky h1{font:400 161px/.95 "Archivo Black";letter-spacing:-.045em;left:58px;top:118px;width:1000px}
+.hand{font:700 58px/1 Caveat}
+/* chalk */
+.chalk{background:radial-gradient(90% 70% at 45% 40%,#3f6b4c,#26452f 60%,#142519);color:#f3f1e4}
+/* film */
+.film{background:radial-gradient(75% 60% at 8% 78%,#c4623a,#7a3524 45%,#0000 80%),linear-gradient(200deg,#0d1c2b,#1a1d24 55%,#2a1a18);color:#a9d3ec}
+.film h1{white-space:nowrap;font:400 236px/1 Anton;letter-spacing:-.005em;left:0;right:0;top:88px;text-align:center;filter:url(#worn)}
+</style><body><svg width="0" height="0" style="position:absolute"><defs>
+<filter id="worn" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5 3.900" result="a"/><feComposite in="SourceGraphic" in2="a" operator="in" result="g"/><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="4" seed="11" result="b"/><feColorMatrix in="b" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -16 11.800" result="c"/><feComposite in="g" in2="c" operator="in"/></filter>
+<filter id="chalk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" result="d"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -6 4.100" result="a"/><feComposite in="d" in2="a" operator="in"/></filter>
+<filter id="clouds" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".0022 .0065" numOctaves="6" seed="21"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 5.200 -2.500"/></filter>
+<filter id="smoke" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".004 .0028" numOctaves="5" seed="9"/><feColorMatrix values="0 0 0 0 .95 0 0 0 0 .62 0 0 0 0 .42 0 0 0 3.600 -1.750"/></filter>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3"/><feColorMatrix type="saturate" values="0"/></filter>
+<filter id="wisp" x="-40%" y="-20%" width="180%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".005 .004" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="130"/><feGaussianBlur stdDeviation="9"/></filter>
+<path id="arc" d="M70 372Q540 212 1010 330"/><path id="arc2" d="M96 540Q540 400 990 500"/></defs></svg><div id="out"></div>
+<script>
+const burst=(x,y,R,n,s)=>{let p='',k=s;for(let i=0;i<n*2;i++){k=(k*9301+49297)%233280;const q=i%2?R*.5:R*(.78+.34*k/233280),a=i/n*Math.PI;p+=`${i?'L':'M'}${x+Math.cos(a)*q} ${y+Math.sin(a)*q}`}return p+'z'};
+const H='@dibyaaa.012026';
+const grain=(o,b='overlay')=>`<svg class=full style="mix-blend-mode:${b};opacity:${o}"><rect width="100%" height="100%" filter="url(#grain)"/></svg>`;
+const sky=`<section class=sky><svg class=full style="opacity:.8;transform:rotate(-24deg) scale(1.6)"><rect width="100%" height="100%" filter="url(#clouds)"/></svg>
+<div class=bar style="top:52px"><span>${H}</span><span>Practical AI</span></div><h1>I ASKED AI<br>I GOT THIS</h1>
+<img class=full src="art/mascot-sky.png" style="transform:translate(0,34px);filter:drop-shadow(0 20px 30px #0b2c4a55)">
+<svg class=full viewBox="0 0 1080 1350"><g transform="rotate(-10 176 520)"><path d="${burst(184,530,150,16,7)}" fill="#1f2326" opacity=".28"/><path d="${burst(176,520,150,16,7)}" fill="#f1c85f"/><text x="174" y="541" text-anchor="middle" font-family="Archivo Black" font-size="58" letter-spacing="-2" fill="#1f2326">OOPS</text></g><text x="742" y="1172" transform="rotate(-5 742 1172)" font-family="Caveat" font-weight="700" font-size="58" fill="#fffaf0">Well. I did ask.</text></svg>${grain(.2)}
+<div class=bar style="bottom:46px;left:auto;color:#fffaf0;text-shadow:0 2px 12px #0008">Swipe to see it&nbsp; →</div></section>`;
+const chalk=`<section class=chalk><svg class=full style="opacity:.09;mix-blend-mode:screen"><rect width="100%" height="100%" filter="url(#clouds)"/></svg>
+<svg class=full viewBox="0 0 1080 1350" filter="url(#chalk)" fill="none" stroke="#f3f1e4" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round">
+<g fill="#f3f1e4" stroke="none"><text font-family="Cabin Sketch" font-size="182"><textPath href="#arc" startOffset="50%" text-anchor="middle" textLength="930">I ASKED AI</textPath></text>
+<text font-family="Caveat" font-weight="700" font-size="112"><textPath href="#arc2" startOffset="50%" text-anchor="middle">vs. what I got</textPath></text>
+<g font-family="Caveat" font-weight="700" font-size="60"><text x="66" y="640">vague + vague</text><text x="66" y="706">= bland</text><text x="66" y="826">good ask =</text><text x="66" y="892">who + tone</text><text x="66" y="958">+ detail</text></g></g>
+<path d="M66 724q86 12 168-3M66 976q96 12 200-3"/><path d="M78 1078h120v72q-6 52-60 52t-60-52zM198 1096q50-4 46 34t-54 28M112 1056q-14-18 0-34t0-34M156 1056q-14-18 0-34t0-34"/></svg>
+<img class=full src="art/mascot-chalk.png" style="transform:translate(52px,215px) scale(.95);filter:drop-shadow(-24px 26px 26px #0009)">
+<div class=full style="background:linear-gradient(#0000 78%,#08110bcc)"></div>${grain(.28)}
+<div class=bar style="bottom:46px"><span>${H}</span><span>Swipe →</span></div></section>`;
+const film=`<section class=film><svg class=full style="opacity:.5"><rect width="100%" height="100%" filter="url(#smoke)"/></svg>
+<div class=bar style="top:46px;justify-content:center;font-size:32px;color:#d89a78">What I asked AI for vs.</div><h1>WHAT I GOT</h1>
+<div class=bar style="top:372px;font-size:38px;line-height:1.25;color:#a9d3ec">It did exactly what I said.<br>That was the problem.</div>
+<img class=full src="art/mascot-film.png" style="transform:translateY(165px)">
+<svg class=full viewBox="0 0 1080 1350" style="mix-blend-mode:screen;transform:translate(20px,95px)"><g filter="url(#wisp)" fill="none" stroke="#ffd2ae" stroke-linecap="round"><path d="M600 985C560 880 690 820 780 720S800 560 900 470 960 330 1010 270" stroke-width="30" opacity=".5"/><path d="M620 985C700 900 660 800 800 690S930 620 900 500 1010 420 1050 330" stroke-width="13" opacity=".75"/><path d="M585 985C520 900 700 850 740 740S880 660 850 560" stroke-width="9" opacity=".7"/></g></svg>
+<div class=full style="background:radial-gradient(85% 75% at 50% 52%,#0000 55%,#05080cb8),linear-gradient(#0000 82%,#05080ccc)"></div>${grain(.5)}
+<div class=bar style="bottom:46px;color:#e9c3a8"><span>${H}</span><span>Swipe →</span></div></section>`;
+document.getElementById('out').innerHTML=sky+chalk+film;
+</script>
