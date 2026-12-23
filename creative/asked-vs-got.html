@@ -14,6 +14,7 @@ footer{margin-top:auto;display:flex;justify-content:space-between;align-items:ce
 .sw2{display:flex;align-items:center;gap:16px}
 .ph{position:absolute;background:var(--card);color:var(--cink);border-radius:20px;padding:24px 24px 0;width:490px;height:570px;box-shadow:0 26px 50px #0003}
 .ph .im{border-radius:12px;height:448px;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ph p{font-weight:700;font-size:38px;line-height:1;padding-top:27px;text-align:center}
 .tape{position:absolute;width:150px;height:42px;background:var(--mark);opacity:.88;top:-20px;left:175px;transform:rotate(-3deg)}
 .pair{border-radius:34px;padding:36px 40px;background:var(--card);color:var(--cink)}
@@ -34,19 +35,12 @@ mark{background:var(--mark);color:inherit;border-radius:8px;padding:1px 9px;-web
 </style><body><script>
 document.body.className=new URLSearchParams(location.search).get('theme')||'night';
 const sw=`<svg class=sw viewBox="0 0 1080 1350"><path d="M620 0C640 190 850 150 910 330S1000 560 1080 540V0z" fill="var(--shape)"/><path d="M0 1010C190 990 230 1160 420 1190S610 1300 640 1350H0z" fill="var(--shape)"/><path d="M0 1085C170 1060 260 1235 430 1262S700 1290 760 1350" fill="none" stroke="var(--line)" stroke-width="3"/></svg>`;
-const cupBody='M92 190C92 330 140 392 222 392S352 330 352 190z';
-const handle=(x,y,r,s=1)=>`<path d="M0 0c74-14 92 88 8 104" transform="translate(${x} ${y}) rotate(${r}) scale(${s})" fill="none" stroke="#f4ebe0" stroke-width="25" stroke-linecap="round"/>`;
-const rim=`<ellipse cx="222" cy="192" rx="130" ry="35" fill="#fffaf2"/><ellipse cx="222" cy="194" rx="113" ry="27" fill="#9a603b"/>`;
-const shade='<path d="M290 214C290 330 262 374 222 392 304 392 352 330 352 200z" fill="#e6d9c8"/>';
-const open='<svg viewBox="0 0 452 466" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">';
-const good=`${open}<rect width="452" height="466" fill="#a5cfe0"/><circle cx="330" cy="110" r="150" fill="#b9dce9"/><rect y="352" width="452" height="114" fill="#7fb0c4"/><ellipse cx="226" cy="402" rx="176" ry="29" fill="#5d8fa4" opacity=".5"/><ellipse cx="222" cy="390" rx="165" ry="27" fill="#fffaf2"/><ellipse cx="222" cy="386" rx="118" ry="16" fill="#dccfbe"/>${handle(343,222,0)}<path d="${cupBody}" fill="#fffaf2"/>${shade}${rim}<path d="M222 213c-58-13-38-38-13-31 9 2 13 7 13 7s4-5 13-7c25-7 45 18-13 31z" fill="#f7e4cb"/><path d="M178 138c-22-28 22-40 0-72M226 130c-22-28 22-40 0-72M274 138c-22-28 22-40 0-72" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".85"/></svg>`;
-const bad=`${open}<rect width="452" height="466" fill="#e59b6c"/><circle cx="110" cy="120" r="150" fill="#eeb08a"/><rect y="352" width="452" height="114" fill="#c97a4b"/><path d="M34 420c40-42 118-12 170-24s160-20 206 12 4 50-60 46-94 8-170 4-184 6-146-38z" fill="#7a4526"/><g transform="rotate(-13 222 290)">${handle(343,212,-8)}${handle(330,300,22,.7)}<g transform="translate(444 0) scale(-1 1)">${handle(343,232,6,.92)}</g><path d="${cupBody}" fill="#fffaf2"/>${shade}${rim}<path d="M168 196c18-20 26 14 42-2s22 16 40 0 22 12 32 0" fill="none" stroke="#f7e4cb" stroke-width="10" stroke-linecap="round"/><path d="M116 198c-14 40 10 70-8 118-8 24-30 26-32 62" fill="none" stroke="#9a603b" stroke-width="20" stroke-linecap="round"/><circle cx="188" cy="284" r="15" fill="#2b2d2a"/><circle cx="256" cy="276" r="21" fill="#2b2d2a"/><circle cx="193" cy="279" r="5" fill="#fff"/><circle cx="263" cy="268" r="7" fill="#fff"/><path d="M196 330c18-14 40-14 58 0" fill="none" stroke="#2b2d2a" stroke-width="8" stroke-linecap="round"/></g><g transform="rotate(9 250 96)"><ellipse cx="244" cy="98" rx="138" ry="25" fill="#fffaf2"/><ellipse cx="244" cy="94" rx="92" ry="13" fill="#dccfbe"/></g></svg>`;
 const foot=r=>`<footer><span>@dibyaaa.012026</span><span class=sw2>${r}</span></footer>`;
 const arrow='Swipe <svg width=64 height=30 viewBox="0 0 64 30" fill=none stroke=currentColor stroke-width=4 stroke-linecap=round stroke-linejoin=round><path d="M3 15h56M46 3l13 12-13 12"/></svg>';
 document.body.innerHTML=[
 `${sw}<h1>What I asked<br>AI for vs.<br>what I got</h1>
-<div class=ph style="left:66px;top:592px;transform:rotate(-4deg)"><i class=tape></i><div class=im>${good}</div><p>What I asked for</p></div>
-<div class=ph style="right:58px;top:640px;transform:rotate(4.5deg)"><i class=tape></i><div class=im>${bad}</div><p>What I got</p></div>${foot(arrow)}`,
+<div class=ph style="left:66px;top:592px;transform:rotate(-4deg)"><i class=tape></i><div class=im><img src="art/good.jpg"></div><p>What I asked for</p></div>
+<div class=ph style="right:58px;top:640px;transform:rotate(4.5deg)"><i class=tape></i><div class=im><img src="art/bad.jpg"></div><p>What I got</p></div>${foot(arrow)}`,
 `<h2 style="margin-bottom:38px">Same AI. Better&nbsp;question.</h2>
 <div class=pair><div class=lab>What I asked first</div><div class=ask>Write a caption for a coffee shop.</div><div class=got><div class=lab>What I got</div><div class=q>“Life happens. Coffee helps.”</div></div></div>
 <div class=pair><div class=lab>What I asked next</div><div class=ask>Write a caption for a coffee shop. It’s for <mark>students in exam week</mark>. Make it <mark>funny</mark>. Mention <mark>free refills after 8pm</mark>. <mark>Under 20 words</mark>.</div><div class=got><div class=lab>What I got</div><div class=q>“Your essay isn’t finished. Neither is your coffee. Free refills after 8pm, all exam week.”</div></div></div>${foot('2 / 3')}`,

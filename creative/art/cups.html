@@ -1,0 +1,75 @@
+<!DOCTYPE html><meta charset="utf-8"><style>body{margin:0}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+// Two clay-style 3D cups, rendered in code. ?cup=good | bad
+import * as T from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const bad = new URLSearchParams(location.search).get('cup') === 'bad';
+const W = 1000, H = 1014;
+const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setSize(W, H); r.shadowMap.enabled = true; r.shadowMap.type = T.VSMShadowMap;
+r.toneMapping = T.NeutralToneMapping; r.toneMappingExposure = 0.92;
+document.body.append(r.domElement);
+const S = new T.Scene(), bg = new T.Color(bad ? '#e28a55' : '#8cc3da');
+const cv = document.createElement('canvas'); cv.width = cv.height = 512;
+const cx = cv.getContext('2d'), gr = cx.createRadialGradient(200, 190, 20, 256, 256, 400);
+gr.addColorStop(0, bad ? '#f6b98d' : '#c4e4ef'); gr.addColorStop(1, bad ? '#dd8350' : '#86bdd4');
+cx.fillStyle = gr; cx.fillRect(0, 0, 512, 512);
+const tx = new T.CanvasTexture(cv); tx.colorSpace = T.SRGBColorSpace; S.background = tx;
+S.environment = new T.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture;
+S.environmentIntensity = 0.55;
+const cam = new T.PerspectiveCamera(27, W / H, 0.1, 100);
+cam.position.set(0, bad ? 5.4 : 6.9, bad ? 12.6 : 12); cam.lookAt(0, bad ? 1.5 : 1.55, 0);
+const key = new T.DirectionalLight('#fff1dc', 3.1);
+key.position.set(-5, 9, 6); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 9; key.shadow.blurSamples = 24; key.shadow.bias = -0.0004;
+Object.assign(key.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6 });
+const fill = new T.DirectionalLight(bad ? '#ffb48a' : '#bfe6ff', 0.9); fill.position.set(6, 3, 3);
+S.add(key, fill);
+const clay = (c, o = {}) => new T.MeshPhysicalMaterial({ color: c, roughness: 0.5, clearcoat: 0.35, clearcoatRoughness: 0.35, ...o });
+const cream = clay('#fbeedd'), coffee = clay('#6f3d20', { roughness: 0.22, clearcoat: 0.9 }), dark = clay('#26211e', { roughness: 0.2, clearcoat: 1 }), white = clay('#ffffff');
+const add = (p, g, m) => { const x = new T.Mesh(g, m); x.castShadow = x.receiveShadow = true; p.add(x); return x; };
+const v = (...a) => new T.Vector3(...a), tube = (pts, rad) => new T.TubeGeometry(new T.CatmullRomCurve3(pts), 90, rad, 20);
+const caps = (p, pts, rad, m) => { const t = add(p, tube(pts, rad), m); [pts[0], pts[pts.length - 1]].forEach(q => add(p, new T.SphereGeometry(rad, 24, 24), m).position.copy(q)); return t; };
+const floor = add(S, new T.PlaneGeometry(80, 80), new T.ShadowMaterial({ color: bad ? '#7a3210' : '#1f5a75', opacity: 0.36 }));
+floor.rotation.x = -Math.PI / 2; floor.castShadow = false;
+const lathe = pts => new T.LatheGeometry(new T.SplineCurve(pts.map(p => new T.Vector2(...p))).getPoints(110), 110);
+const saucer = () => lathe([[0.01, 0.16], [0.5, 0.16], [1, 0.17], [1.55, 0.27], [2.08, 0.46], [2.19, 0.45], [2.17, 0.35], [1.5, 0.07], [1, 0], [0.5, 0], [0.01, 0]]);
+const wall = [[0.01, 0], [0.62, 0], [0.82, 0.09], [1.18, 0.6], [1.42, 1.3], [1.5, 2.1], [1.52, 2.32], [1.45, 2.4], [1.37, 2.32], [1.34, 1.9], [1.2, 1.2], [0.8, 0.5], [0.01, 0.4]];
+const cup = new T.Group(); S.add(cup);
+add(cup, lathe(wall), cream);
+const top = add(cup, new T.CylinderGeometry(1.36, 1.34, 0.06, 90), coffee); top.position.y = 2.1;
+const handle = (parent, y, s = 1, flip = 1, tilt = 0) => {
+  const g = new T.Group(); g.position.set(0, y, 0); g.scale.x = flip; g.rotation.z = tilt; parent.add(g);
+  add(g, tube([v(s < 0.7 ? 1.3 : 1.4, 0.55 * s, 0), v(1.75, 0.72 * s, 0), v(2.18, 0.35 * s, 0), v(2.1, -0.28 * s, 0), v(1.7, -0.62 * s, 0), v(0.75, -0.5 * s, 0)], 0.17 * (s < 1 ? 0.85 : 1)), cream);
+};
+if (!bad) {
+  add(S, saucer(), cream).position.y = 0.05;
+  cup.position.y = 0.2; cup.rotation.y = -0.32;
+  handle(cup, 1.38);
+  const h = new T.Shape(); h.moveTo(0, -0.62); h.bezierCurveTo(-0.95, 0, -0.75, 0.62, -0.32, 0.56); h.quadraticCurveTo(-0.05, 0.52, 0, 0.26); h.quadraticCurveTo(0.05, 0.52, 0.32, 0.56); h.bezierCurveTo(0.75, 0.62, 0.95, 0, 0, -0.62);
+  const m = add(cup, new T.ExtrudeGeometry(h, { depth: 0.02, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.025, bevelSegments: 5, curveSegments: 40 }), clay('#fbe6cb'));
+  m.rotation.x = -Math.PI / 2; m.rotation.z = 0.32; m.position.y = 2.14;
+  const st = new T.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.6, transparent: true, opacity: 0.86 });
+  [[-0.62, 0], [0, 0.32], [0.62, 0.04]].forEach(([x, d]) => { const pts = Array.from({ length: 25 }, (_, i) => v(x + Math.sin(i / 24 * Math.PI * 2.2) * 0.15, 2.95 + d + i * 0.045, -0.4)); caps(S, pts, 0.075, st).castShadow = false; });
+} else {
+  cup.position.set(0.05, 0.1, 0); cup.rotation.set(0.04, -0.06, 0.15); cup.scale.set(1.04, 0.97, 1.0);
+  handle(cup, 1.62, 0.95); handle(cup, 0.82, 0.62, 1, -0.05); handle(cup, 1.3, 1.05, -1, 0.14);
+  // face, set on the curved wall
+  const on = (ang, y, out = 0) => { const R = (y > 1.3 ? 1.43 : 1.2 + (y - 0.6) * 0.33) + out; return v(Math.sin(ang) * R, y, Math.cos(ang) * R); };
+  const eye = (a, y, s) => { const e = add(cup, new T.SphereGeometry(s, 40, 40), dark); e.position.copy(on(a, y, -0.03)); const g = add(cup, new T.SphereGeometry(s * 0.32, 20, 20), white); g.position.copy(on(a + 0.05, y + s * 0.36, s * 0.74)); };
+  eye(-0.24, 1.42, 0.17); eye(0.36, 1.5, 0.25);
+  caps(cup, [v(...on(-0.12, 0.83, 0.03)), v(...on(0.0, 0.99, 0.03)), v(...on(0.12, 1.03, 0.03)), v(...on(0.24, 0.97, 0.03)), v(...on(0.34, 0.83, 0.03))], 0.052, dark);
+  caps(cup, [v(...on(-0.4, 1.84, 0.05)), v(...on(-0.22, 1.76, 0.06)), v(...on(-0.08, 1.66, 0.05))], 0.055, dark);
+  caps(cup, [v(...on(0.2, 1.8, 0.05)), v(...on(0.4, 1.93, 0.06)), v(...on(0.6, 1.98, 0.05))], 0.055, dark);
+  // coffee running over the rim into a puddle
+  add(cup, tube([v(-0.82, 2.13, 0.55), v(-1.02, 2.4, 0.86), v(-1.1, 2.3, 1.08), v(-1.03, 1.7, 1.1), v(-0.95, 1.05, 0.98), v(-0.82, 0.45, 0.86), v(-0.85, 0.02, 1.0)], 0.17), coffee);
+  const blob = new T.Shape(Array.from({ length: 120 }, (_, i) => { const a = i / 120 * Math.PI * 2, q = 1.95 + 0.2 * Math.sin(3 * a + 0.6) + 0.13 * Math.sin(5 * a + 2) + 0.08 * Math.sin(7 * a); return new T.Vector2(Math.cos(a) * q * 1.1, Math.sin(a) * q * 0.72); }));
+  const pud = add(S, new T.ExtrudeGeometry(blob, { depth: 0.01, bevelEnabled: true, bevelSize: 0.12, bevelThickness: 0.07, bevelSegments: 10 }), coffee);
+  pud.rotation.x = -Math.PI / 2; pud.position.set(-0.1, 0.03, 0.75);
+  [[2.35, 1.75, 0.16], [-2.55, 1.6, 0.12]].forEach(([x, z, s]) => { const p = add(S, new T.SphereGeometry(s, 30, 30), coffee); p.scale.y = 0.4; p.position.set(x, 0.04, z); });
+  const hat = add(S, saucer(), cream); hat.scale.setScalar(0.8); hat.position.set(-0.28, 2.95, -0.1); hat.rotation.set(0.1, 0, -0.2); hat.receiveShadow = false;
+}
+r.render(S, cam);
+document.title = 'done';
+</script>
