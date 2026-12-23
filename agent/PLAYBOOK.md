@@ -1,6 +1,6 @@
 # Content agent playbook
 
-Instructions for every scheduled run. Status: **proposed, daily runs not switched on.**
+Instructions for every scheduled run. Four runs a day, India time: 07:38 (morning), 11:38 (midday), 16:38 (afternoon), 20:38 (evening).
 
 - Calendar artifact: `c0c953f6-3e8f-4c62-98c7-230b0101c612` (its database is the only source of truth)
 - Publishing: Zernio connector, Instagram account `6b2c02b88b2232d4da339b0e`
@@ -67,3 +67,15 @@ The owner's **Approve post** button schedules the post in Zernio itself, through
 - Reload `zMedia` whenever `media` changes. Without it, approval only saves the decision (`stage: scheduled`, `turn: agent`) and the agent must schedule the post as described above.
 - `dirty: true` means the owner edited a scheduled post and has not pressed Update schedule. Leave it, and mention it in the run report.
 - `zTry` counts reschedules and is part of the idempotency key `calendar-{id}-{zTry}`. Use the same key and the same counter, so one post can never be scheduled twice.
+
+## Working in a scheduled run
+
+- Nobody is watching. Do not ask questions; put anything the owner must decide in the run report's `next`.
+- Work out which run this is from the current time in India. A late run does the job of the slot it missed.
+- Before starting, read the newest `runs` entry. If one was written in the last 30 minutes, stop.
+- Reload Zernio media for any post waiting in final review whose `zMedia` is missing, does not match `media`, or is older than 5 days.
+- For posts the calendar button scheduled (`zernioId` set, time passed), read the Zernio post and update `stage` and `permalink`.
+- If a tool is missing or refused, do the rest, and say plainly in the run report what could not be done. Never report work that did not happen.
+- Work in a temporary folder. Do not commit or push to the repository, and never create, change or delete scheduled tasks.
+- Never print, store or repeat a key or token.
+- Image work: `npm install three@0.170.0` in a temporary folder, then use the scripts in `creative/art`. Finish at most two posts' artwork per run, soonest date first.
