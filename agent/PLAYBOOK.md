@@ -46,3 +46,12 @@ Instructions for every scheduled run. Status: **proposed, daily runs not switche
 - **Morning:** refresh trends (drop any older than 14 days), then pitch only enough ideas to keep about 8 waiting. Each needs a sourced reason. Mix: about half Reels, a third carousels, the rest images and stories.
 - **Midday, afternoon:** steps 1 to 5 only.
 - **Evening:** also collect post metrics, note what worked, and warn in the run report if the Instagram connection needs renewing or an approval is due within 24 hours.
+
+## Post theme: Night (chosen by the owner)
+
+- Background `#1f2326` with soft `#2f363a` shapes. Text `#f6f1ea`. Panels `#343b40`.
+- Accents: yellow `#f1d07b` leads, lime `#bfd48a` second. Clay `#e59b6c`, sky `#a5cfe0` and lilac `#cbb3e6` only to number a list.
+- Headlines in Playfair Display 500, everything else in Hanken Grotesk 500 to 700. Dark text `#262420` on any accent.
+- 1080x1350. Handle bottom left, slide count bottom right. Nothing below 30px type.
+- Default carousel: cover, informational slide or slides, then a save-and-follow slide.
+- Start from `creative/asked-vs-got.html` and render with `creative/render-theme.js`. Generated images go inside the taped cards; all words stay as real text.
