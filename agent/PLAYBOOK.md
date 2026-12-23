@@ -58,3 +58,12 @@ Instructions for every scheduled run. Status: **proposed, daily runs not switche
 - Artwork is made by Claude in code: clay-style 3D scenes for covers (three.js, start from `creative/art/cups.html`, render with `creative/art/render.js`), flat SVG for small icons. Keep it clearly stylised, never photo-like. Look at every render and fix flaws before review. Do not call OpenAI or any paid image service unless the owner turns it back on. If a post truly needs a photo, ask the owner to upload one.
 - Covers may use the page's own robot mascot (`creative/art/mascot.html`) in a poster style: sky, chalkboard or film (`creative/posters.html`). Reference images from the owner are for technique only. Never use existing characters, film titles or logos, or a real person's likeness.
 - Film style is the owner's pick for the first carousel. The full three-slide set is `creative/film-set.html`. When a cover uses a poster style, restyle every slide in that carousel to match.
+
+## Scheduling from the calendar page
+
+The owner's **Approve post** button schedules the post in Zernio itself, through the page's connector. The agent's job is to make that possible:
+
+- When a post reaches final review, upload every media file to Zernio (create, PUT, complete). Then save `zMedia: [{id, url}]`, in the same order and with the same ids as `media`, plus `zMediaAt`. Uploads last 7 days, so reload any older than 5 days while the post is still in review or scheduled.
+- Reload `zMedia` whenever `media` changes. Without it, approval only saves the decision (`stage: scheduled`, `turn: agent`) and the agent must schedule the post as described above.
+- `dirty: true` means the owner edited a scheduled post and has not pressed Update schedule. Leave it, and mention it in the run report.
+- `zTry` counts reschedules and is part of the idempotency key `calendar-{id}-{zTry}`. Use the same key and the same counter, so one post can never be scheduled twice.
