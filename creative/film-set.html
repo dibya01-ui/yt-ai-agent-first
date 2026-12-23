@@ -1,0 +1,41 @@
+<!DOCTYPE html><meta charset=utf-8><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@500;600;700&display=block">
+<style>
+/* Film set: cover, lesson, save-and-follow */
+*{box-sizing:border-box;margin:0}body{width:1080px}
+section{width:1080px;height:1350px;position:relative;overflow:hidden;isolation:isolate;font:600 30px/1.3 "Hanken Grotesk"}
+section>*{position:absolute}.full{inset:0;width:100%;height:100%}.bar{left:64px;right:64px;display:flex;justify-content:space-between}
+/* film */
+.film{background:radial-gradient(75% 60% at 8% 78%,#c4623a,#7a3524 45%,#0000 80%),linear-gradient(200deg,#0d1c2b,#1a1d24 55%,#2a1a18);color:#a9d3ec}
+.film h1{white-space:nowrap;font:400 236px/1 Anton;letter-spacing:-.005em;left:0;right:0;top:88px;text-align:center;filter:url(#worn)}
+
+.film h2{font:400 152px/1.04 Anton;left:60px;top:64px;filter:url(#worn);width:700px}
+.peek{width:560px;right:10px;z-index:0}
+.card{left:60px;right:60px;border-radius:30px;padding:32px 40px;z-index:1;background:#1b252f;color:#f6ebe0;border:2px solid #a9d3ec33}
+.card.hot{background:#e98f5b;color:#23140d;border:0}
+.lab{font-size:29px;font-weight:700;opacity:.8;margin-bottom:6px}.ask{font-size:36px;line-height:1.5;font-weight:500}
+.q{font-weight:700;font-size:43px;line-height:1.24;margin-top:18px;padding-top:18px;border-top:3px solid #ffffff2e}.hot .q{border-color:#23140d38}
+mark{border-radius:8px;padding:1px 10px;background:#ffcf8f;color:#23140d;-webkit-box-decoration-break:clone;box-decoration-break:clone}.hot mark{background:#fff0df}
+.tpl{font-size:49px;line-height:1.62;font-weight:600;padding:40px 46px}
+.cta{left:60px;right:60px;top:918px;height:304px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.cta div{border-radius:30px;padding:30px 34px;font-size:33px;line-height:1.28;display:flex;flex-direction:column;background:#e98f5b;color:#23140d}.cta div+div{background:#a9d3ec;color:#0e1d29}
+.cta b{font:400 78px/1.1 Anton;margin:auto 0 6px}.cta svg{width:62px;height:62px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+</style><body><svg width="0" height="0" style="position:absolute"><defs>
+<filter id="worn" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5 3.900" result="a"/><feComposite in="SourceGraphic" in2="a" operator="in" result="g"/><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="4" seed="11" result="b"/><feColorMatrix in="b" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -16 11.800" result="c"/><feComposite in="g" in2="c" operator="in"/></filter>
+<filter id="chalk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" result="d"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -6 4.100" result="a"/><feComposite in="d" in2="a" operator="in"/></filter>
+<filter id="clouds" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".0022 .0065" numOctaves="6" seed="21"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 5.200 -2.500"/></filter>
+<filter id="smoke" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".004 .0028" numOctaves="5" seed="9"/><feColorMatrix values="0 0 0 0 .95 0 0 0 0 .62 0 0 0 0 .42 0 0 0 3.600 -1.750"/></filter>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3"/><feColorMatrix type="saturate" values="0"/></filter>
+<filter id="wisp" x="-40%" y="-20%" width="180%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".005 .004" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="130"/><feGaussianBlur stdDeviation="9"/></filter>
+<path id="arc" d="M70 372Q540 212 1010 330"/><path id="arc2" d="M96 540Q540 400 990 500"/></defs></svg><section class=film><svg class=full style="opacity:.5"><rect width="100%" height="100%" filter="url(#smoke)"/></svg>
+<div class=bar style="top:46px;justify-content:center;font-size:32px;color:#d89a78">What I asked AI for vs.</div><h1>WHAT I GOT</h1>
+<div class=bar style="top:372px;font-size:38px;line-height:1.25;color:#a9d3ec">It did exactly what I said.<br>That was the problem.</div>
+<img class=full src="art/mascot-film.png" style="transform:translateY(165px)">
+<svg class=full viewBox="0 0 1080 1350" style="mix-blend-mode:screen;transform:translate(20px,95px)"><g filter="url(#wisp)" fill="none" stroke="#ffd2ae" stroke-linecap="round"><path d="M600 985C560 880 690 820 780 720S800 560 900 470 960 330 1010 270" stroke-width="30" opacity=".5"/><path d="M620 985C700 900 660 800 800 690S930 620 900 500 1010 420 1050 330" stroke-width="13" opacity=".75"/><path d="M585 985C520 900 700 850 740 740S880 660 850 560" stroke-width="9" opacity=".7"/></g></svg>
+<div class=full style="background:radial-gradient(85% 75% at 50% 52%,#0000 55%,#05080cb8),linear-gradient(#0000 82%,#05080ccc)"></div><svg class=full style="mix-blend-mode:overlay;opacity:.5"><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+<div class=bar style="bottom:46px;color:#e9c3a8"><span>@dibyaaa.012026</span><span>Swipe →</span></div></section>
+<section class=film><svg class=full style="opacity:.32"><rect width="100%" height="100%" filter="url(#smoke)"/></svg><h2 style="top:44px">SAME AI.<br>BETTER<br>QUESTION.</h2><img class=peek src="art/mascot-peek-doubt.png" style="top:62px;right:-14px;clip-path:inset(0 0 25% 0)">
+<div class=card style="top:534px;padding-top:26px;padding-bottom:22px"><div class=lab>What I asked first</div><div class=ask>Write a caption for a coffee shop.</div><div class=q><div class=lab>What I got</div>“Life happens. Coffee helps.”</div></div>
+<div class="card hot" style="top:834px;padding-top:26px;padding-bottom:26px"><div class=lab>What I asked next</div><div class=ask style="font-size:34px;line-height:1.46">Write a caption for a coffee shop. It’s for <mark>students in exam week</mark>. Make it <mark>funny</mark>. Mention <mark>free refills after 8pm</mark>. <mark>Under 20 words</mark>.</div><div class=q style="margin-top:14px;padding-top:14px;font-size:40px"><div class=lab>What I got</div>“Your essay isn’t finished. Neither is your coffee. Free refills after 8pm, all exam week.”</div></div><svg class=full style="mix-blend-mode:overlay;opacity:.4;pointer-events:none"><rect width="100%" height="100%" filter="url(#grain)"/></svg><div class=bar style="bottom:46px;color:#e9c3a8"><span>@dibyaaa.012026</span><span>2 / 3</span></div></section>
+<section class=film><svg class=full style="opacity:.32"><rect width="100%" height="100%" filter="url(#smoke)"/></svg><h2 style="font-size:138px">SAVE IT FOR<br>YOUR NEXT<br>PROMPT</h2><img class=peek src="art/mascot-peek-happy.png" style="top:26px;right:-34px;clip-path:inset(0 0 22% 0)">
+<div class="card tpl" style="top:528px;height:368px;font-size:41px;line-height:1.6;padding:18px 44px">Write a <mark>caption, email or ad</mark><br>for <mark>who will read it</mark>.<br>Make it <mark>funny, warm or serious</mark>.<br>Mention <mark>one real detail</mark>.<br>Keep it under <mark>20 words</mark>.</div>
+<div class=cta><div><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg><b>SAVE IT</b>Use it next time AI gives you something bland.</div><div><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21c0-4 3-7 7-7s7 3 7 7M19 8v6M16 11h6"/></svg><b>FOLLOW</b>Practical AI for everyday creators.</div></div><svg class=full style="mix-blend-mode:overlay;opacity:.4;pointer-events:none"><rect width="100%" height="100%" filter="url(#grain)"/></svg><div class=bar style="bottom:46px;color:#e9c3a8"><span>@dibyaaa.012026</span><span>3 / 3</span></div></section>

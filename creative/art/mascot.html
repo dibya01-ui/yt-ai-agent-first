@@ -15,7 +15,7 @@ const S = new T.Scene();
 S.environment = new T.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture;
 const v = (...a) => new T.Vector3(...a);
 const clay = (c, o = {}) => new T.MeshPhysicalMaterial({ color: c, roughness: 0.46, clearcoat: 0.4, clearcoatRoughness: 0.3, ...o });
-const M = { cream: clay('#fbeedd'), body: clay('#b493dc'), yellow: clay('#f1c85f'), dark: clay('#1c2124', { roughness: 0.14, clearcoat: 1 }), joint: clay('#4a5157'), coffee: clay('#6f3d20', { roughness: 0.2, clearcoat: 0.9 }), white: clay('#ffffff'), chalk: clay('#ffffff', { roughness: 1, clearcoat: 0 }), glow: new T.MeshBasicMaterial({ color: pose === 'film' ? '#ffc37a' : '#c9f27c' }) };
+const M = { cream: clay('#fbeedd'), body: clay('#b493dc'), yellow: clay('#f1c85f'), dark: clay('#1c2124', { roughness: 0.14, clearcoat: 1 }), joint: clay('#4a5157'), coffee: clay('#6f3d20', { roughness: 0.2, clearcoat: 0.9 }), white: clay('#ffffff'), chalk: clay('#ffffff', { roughness: 1, clearcoat: 0 }), glow: new T.MeshBasicMaterial({ color: pose === 'film' || pose.startsWith('peek') ? '#ffc37a' : '#c9f27c' }) };
 const add = (p, g, m, x = 0, y = 0, z = 0) => { const k = new T.Mesh(g, m); k.position.set(x, y, z); k.castShadow = k.receiveShadow = true; p.add(k); return k; };
 const curve = pts => new T.CatmullRomCurve3(pts);
 const tube = (p, pts, rad, m) => { const k = add(p, new T.TubeGeometry(curve(pts), 80, rad, 22), m); [pts[0], pts.at(-1)].forEach(q => add(p, new T.SphereGeometry(rad, 24, 24), m, q.x, q.y, q.z)); return k; };
@@ -95,6 +95,10 @@ if (pose === 'sky') {
   arm([v(-1.35, -1.9, 0), v(-2.2, -3.0, 0.6), v(-0.95, -3.35, 1.9)], 'grip', [0.9, 0, -0.9]);
   const c = cup(true); c.scale.setScalar(0.72); c.position.set(-0.05, -3.75, 2.3); c.rotation.set(0.1, 0.1, 0.1);
   cam.position.set(-0.2, 0.2, 15.6); cam.lookAt(-0.2, -0.1, 0);
+} else if (pose.startsWith('peek')) {
+  S.environmentIntensity = 0.16; light('#ff9a5a', 4.4, -7, 3, 4, true); light('#3f7fb5', 3, 7, 4, -1); light('#ffd9b0', 0.6, 0, 1, 8);
+  const { g, head } = robot(pose === 'peek-happy' ? 'happy' : 'doubt'); g.position.y = 0.2; head.rotation.set(0.08, pose === 'peek-happy' ? -0.18 : -0.24, pose === 'peek-happy' ? 0.07 : -0.06);
+  cam.position.set(0, 0.4, 13); cam.lookAt(0, -0.2, 0);
 } else {
   S.environmentIntensity = 0.1; light('#ff9a5a', 4.2, -7, 3, 3.5, true); light('#3f7fb5', 2.6, 7, 4, -1.5); light('#ffd9b0', 0.35, 0, 1, 8);
   const { g, head } = robot('tired'); g.rotation.y = 0.12; head.rotation.set(0.1, 0.1, -0.04);
